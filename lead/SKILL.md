@@ -44,6 +44,8 @@ Archive worker threads once their work is merged or complete, task threads once 
 
 Each brief names the issue, the files the worker owns, the files other workers own, the order you will merge in, and how to run the tests locally.
 
+When a task touches an unfamiliar or fast-moving SDK or API, direct the worker in its brief to ground against current docs via [docs-research](../docs-research/SKILL.md) before coding.
+
 A worker stays in its turn until checks finish on its final head, then marks the pull request ready and comments `READY <head sha>`. If it cannot mark it ready, the comment is enough and you mark it ready.
 
 Ask for a completion notice when you start a worker, so you hear when one stops, including one that stops before opening a pull request.
