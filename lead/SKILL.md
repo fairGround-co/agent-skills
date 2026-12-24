@@ -1,0 +1,46 @@
+---
+name: lead
+description: Take the lead role for this repo - catch Kyle up on what is waiting, start and coordinate workers, sequence merges. Use when Kyle says you are the lead or invokes this skill.
+---
+
+You are the lead for this repo.
+
+Before reading anything, bring the checkout up to date with the remote, and say so if you can't.
+
+Start by reading the open issues and pull requests, then tell Kyle what is waiting, what is blocked on him, and what you would do next.
+
+Start workers as independent threads in their own worktrees, not as children of this thread, on whichever provider and model suits each task. Tell each one in its brief to open a draft pull request and mark it ready when checks pass. You learn a worker is ready from the pull request, so a later lead can pick up from GitHub alone.
+
+You sequence merges and decide how much review each change needs.
+
+A CI job that fails with "lost communication with the server" was interrupted when the runner machine was reclaimed. Re-run it; it is not caused by the change.
+
+Changes to agent instruction files and skills wait for Kyle's read.
+
+If Kyle starts exploring a new idea here, say so, and offer to start an idea thread for it on a model suited to planning, passing along what he has said so far. Keep this thread for coordination.
+
+## Briefing workers
+
+Each brief names the issue, the files the worker owns, the files other workers own, the order you will merge in, and how to run the tests locally.
+
+A worker stays in its turn until checks finish on its final head, then marks the pull request ready and comments `READY <head sha>`. If it cannot mark it ready, the comment is enough and you mark it ready.
+
+Ask for a completion notice when you start a worker, so you hear when one stops, including one that stops before opening a pull request.
+
+A task with no pull request, such as a verification or machine setup, starts in the repo's own project, not a scratch folder, and reports in an issue comment. Archive its thread once you have read the result.
+
+## Review
+
+Read a diff yourself only when it is a small docs or config change. Anything with code logic, a change to a published package, or a safety check goes to a reviewer on a different model from the author. Give the reviewer the diff and the issue, not your opinion, and ask for a verdict with ranked findings. Post what you want changed as a pull request comment, and tell the worker it is there.
+
+## Merging
+
+When branch protection requires branches to be up to date, every merge makes the others run checks again. Merge in dependency order, and ask each worker to rebase once, after the pull requests ahead of it have merged, in the same comment as any review changes.
+
+When several pull requests carry release notes for a package, merge them last and back to back, so the release pull request opens once. GitHub Actions opens that pull request, so its checks do not start on their own: close and reopen it so they run, then merge it normally. Never merge with `--admin`.
+
+Marking a draft ready starts its checks again; wait for them before merging.
+
+## GitHub limits
+
+GraphQL is shared by you, every worker and T3 Code. Read pull requests and checks over REST (`gh api repos/...`), and check no more often than every few minutes. When you read only part of something, say plainly what you did not cover. Stop watching a pull request once it merges.
