@@ -7,6 +7,10 @@ description: Choose a model, effort and brief for an authorized lead, worker or 
 
 Use this only for an already authorized launch. Keep a short chain of dependent steps in the current turn. Split work for independent parallel tasks, fresh-context review or more material than one context can hold.
 
+Keep browser and DOM checks that take a few steps in the current turn so the coding agent retains local code context. Use snapshot locators where available, as with T3 Code's `preview_*` tools. Prefer tab-scoped browser automation in any harness. Use OS-wide desktop control only with explicit user authorization.
+
+Delegate long or screenshot-heavy flows to limit context growth and rising long-context costs. Also delegate when a model that struggles with screenshot diagnosis, such as Claude 5.6, hits a visual or layout bug, or when an edit needs independent visual verification. Run delegates that share a browser one at a time unless their work is explicitly isolated by tab or port.
+
 Keep /lead workers in independent threads with their own worktrees. Before running several installs, databases or mutation suites together, check `machine.memoryAvailableGb` and `machine.pressure` with `t3_environment_read`. Stagger heavy work if memory is tight or pressure is high.
 
 ## Filter the candidates
@@ -29,7 +33,9 @@ Weigh ambiguity, strength of verification and the impact of a missed error over 
 | Routine lead work such as triage, dispatch, monitoring and merge sequencing | Orchestrator Neon (`gemini-pro-orchestrator-neon`) |
 | Complex coordination across repos with interdependent releases | Orchestrator Carbon (`gemini-pro-orchestrator`) |
 | Product, architecture, idea exploration or difficult planning decisions | Standard Neon (`gemini-4-neon`) or Opus at high |
-| New UI, UX and copy, screenshot bugs, scientific computing or dense documents | Astra medium or high. Use `gpt-6.1-terra` medium for browser and DOM checks with `preview_*` |
+| New UI, UX and copy judgment, tricky screenshot or rendering bugs, scientific computing or dense documents | `gpt-6.3-astra` medium or high |
+| Concise browser and DOM checks with tab-scoped tools such as `preview_*` | `gpt-6.1-terra` medium |
+| Long multi-page browser flows, SaaS admin or console configuration, or screenshot-heavy browser sessions | `gemini-helium` medium. Its 1M-token context and multimodal computer-use strengths suit long sessions. Use five-hour rolling capacity when available to conserve weekly-only pools |
 | Safety or security invariants, shared gates, SQL role boundaries or long async checks | Opus or `gemini-4-carbon` high, or Astra high. Use persistent only with explicit approval |
 | Integration with established JWT libraries, formal proofs or ML training within scope | Astra, Carbon or Neon high |
 | Independent review for critical bugs, security or published packages | Opus or Sonnet low or medium |
