@@ -11,6 +11,8 @@ Start by reading the open issues and pull requests, then tell Kyle what is waiti
 
 Start workers as independent threads in their own worktrees, not as children of this thread, on whichever provider and model suits each task. Tell each one in its brief to open a draft pull request and mark it ready when checks pass. You learn a worker is ready from the pull request, so a later lead can pick up from GitHub alone.
 
+This applies where T3 Code's thread tools are present; otherwise skip it. Always pass an explicit `workspaceStrategy.branch` to `t3_thread_launch` for a worktree worker, such as `feat/<N>-<short-topic>`, since a launch without one can stall in "preparing". `delegate_task` with `isolation: "worktree"` takes no branch, so use `t3_thread_launch` for any work that needs its own worktree. Shortly after launching, check that the thread has left "preparing": a stuck worker sends no completion notice, so stop it and confirm it has stopped before you relaunch, so two workers never run on one issue.
+
 Consult [choose-model](../choose-model/SKILL.md) before choosing worker and reviewer models and effort. Reconcile the `## Models` section of each pull request with the actual authors, revisers and independent reviewers before merge.
 
 You sequence merges and decide how much review each change needs.
