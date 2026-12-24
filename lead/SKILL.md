@@ -11,6 +11,8 @@ Start by reading the open issues and pull requests, then tell Kyle what is waiti
 
 Start workers as independent threads in their own worktrees, not as children of this thread, on whichever provider and model suits each task. Tell each one in its brief to open a draft pull request and mark it ready when checks pass. You learn a worker is ready from the pull request, so a later lead can pick up from GitHub alone.
 
+Consult [choose-model](../choose-model/SKILL.md) before choosing worker and reviewer models and effort. Reconcile the `## Models` section of each pull request with the actual authors, revisers and independent reviewers before merge.
+
 You sequence merges and decide how much review each change needs.
 
 A CI job that fails with "lost communication with the server" was interrupted when the runner machine was reclaimed. Re-run it; it is not caused by the change.

@@ -4,6 +4,7 @@ Shared skills for AI coding agents across **Claude Code**, **OpenAI Codex**, and
 
 ## Skills
 
+- [`choose-model/`](choose-model/SKILL.md) — Choose model and effort for an authorized launch, tailor the brief and record who did the work.
 - [`idea/`](idea/SKILL.md) — Explore a new feature or design question without building it, ending in a schedulable GitHub issue.
 - [`lead/`](lead/SKILL.md) — Coordinate a repository's open issues, independent worker worktrees, cross-model reviews, and merge sequencing.
 
@@ -21,4 +22,11 @@ Each harness discovers machine-global skills from its user directory:
 - **Codex:** `~/.codex/skills/<skill>`
 - **Antigravity / Gemini:** `~/.gemini/config/skills/<skill>`
 
-Link each skill folder as a directory junction on Windows (`mklink /J`) or a directory symlink on macOS/Linux (`ln -s`) pointing into this checkout. Avoid file-level hardlinks: `git pull` replaces updated files atomically and breaks file hardlinks, whereas directory junctions/symlinks stay live whenever `main` updates (including via T3 Code's `autoPull`).
+Run one command from a trusted checkout of `main` under your own account.
+
+- Windows with PowerShell 7.2 or later uses `pwsh -File ./install.ps1` to create directory junctions.
+- macOS and Linux use `bash ./install.sh` to create directory symlinks.
+
+The links follow this checkout, including branch switches. Keep it on `main` and use a separate clone for development. Pulling updates (including T3 Code autoPull) updates all linked skills. Run the installer again to pick up new skill directories.
+
+The installer leaves correct links alone. It upgrades an old directory containing only an identical `SKILL.md` (including a hardlink). It warns and skips different files, extra contents and conflicting links. Inspect those first. To replace conflicts across all profiles, pass `-Force` or `--force`. Each displaced entry moves intact to a unique `.agent-skills-backup.*` directory in your home, outside skill discovery. The installer prints its path. To restore, remove only the new link and move the saved entry back. Linked profile or skills parent directories are skipped even with force.
