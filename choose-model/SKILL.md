@@ -1,0 +1,64 @@
+---
+name: choose-model
+description: Choose a model, effort and brief for an authorized worker or independent reviewer. Use before launching a peer or child and when recording PR contributions.
+---
+
+## Decide whether to launch
+
+Use this only for an already authorized launch. Keep a short chain of dependent steps in the current turn. Split work for independent parallel tasks, fresh-context review or more material than one context can hold.
+
+Keep /lead workers in independent threads with their own worktrees. Before running several installs, databases or mutation suites together, check `machine.memoryAvailableGb` and `machine.pressure` with `t3_environment_read`. Stagger heavy work if memory is tight or pressure is high.
+
+## Filter the candidates
+
+Respect the launcher's mode limits and the user's provider, model and effort pins. For a Gemini “Nano” request, say “Nano means Gemini Neon (`gemini-4-neon`) here.” Leave unrelated products named Nano alone.
+
+Check `orchestrator_capabilities` for enabled instances, exact IDs and supported option values. Use `search` for omitted entries such as `gpt-6-luna`. If a pin is unavailable or conflicts with a constraint, stop and ask. Never substitute silently.
+
+For independent review, exclude the actual model IDs and families of **every** substantive author and reviser. Opus through Antigravity is still Claude. Check again after handoffs. If you cannot establish independence, flag the gap and ask.
+
+## Match the hardest judgment
+
+Weigh ambiguity, strength of verification and the impact of a missed error over file count. Use these starting points among eligible models. See the [dated report](../docs/reports/2026-12-23-model-and-effort-selection.md) for background.
+
+| Work | Model and effort |
+| --- | --- |
+| Extraction or bounded edits with exact checks | `claude-haiku-5-5` medium (avoid low for multi-step prompts), `gemini-helium`, `gpt-6-luna`, `gpt-5.6-luna` or `gpt-6.2-sol` low |
+| Scoped feature with reproducible tests or parallel implementation | `claude-sonnet-5-6`, Helium or Sol at medium |
+| Ambiguous backend, systems, refactoring or performance | `claude-opus-5-6` medium or high (xhigh for the hardest optimization), Neon high or xhigh, or `gpt-6.3-astra` medium or high |
+| Product, architecture, idea or lead planning | Neon or Opus at high |
+| New UI, UX and copy, screenshot bugs, scientific computing or dense documents | Astra medium or high. Use `gpt-6.1-terra` medium for browser and DOM checks with `preview_*` |
+| Safety or security invariants, shared gates, SQL role boundaries or long async checks | Opus or `gemini-4-carbon` high, or Astra high or persistent |
+| Integration with established JWT libraries, formal proofs or ML training within scope | Astra, Carbon or Neon high |
+| Independent review for critical bugs, security or published packages | Opus or Sonnet low or medium |
+| Routine review with few false positives | Terra medium or high. Reserve Astra review for visual or scientific logic |
+
+## Set options explicitly
+
+Return `{ providerInstanceId, model, options }` for `t3_thread_launch` or the `delegate_task` target. Always specify options. Same-provider children can inherit parent settings and Sol and Terra can default to low.
+
+- `codex` uses `{ "reasoningEffort": "medium" }`.
+- `claudeAgent` uses `{ "effort": "medium" }`.
+- `antigravity` uses `{ "thought_level": "medium" }`, or `{}` for Orchestrator presets.
+
+Replace medium with the chosen value. Disclose any inheritance-only native subagent constraint. Never launch with incompatible settings.
+
+Never run Sonnet 5.6 at xhigh, max or any setting above high. Opus 5.6 max requires explicit approval after high or xhigh fails. Keep `fastMode`, Fast (`serviceTier: "priority"`), Ultrafast and `claude-fable-5-2` opt-in.
+
+Fix missing inputs and environment errors first. For a reasoning failure with a reproducible check, raise effort one permitted step before changing tiers. Stop retries without new evidence.
+
+## Balance capacity
+
+Stop on a safeguard refusal or safeguard downgrade, even if the dated report suggests switching. Report it. Never retry or reroute it. Only treat a confirmed capacity error as a quota limit.
+
+Use session hints or an optional private `~/.config/agent-skills/pools.md` for plan changes. No daemon or private cache access is needed. API prices do not tell you remaining subscription capacity.
+
+Spread steady work across each five-hour window of rolling plus weekly pools. Use weekly-only pools for bursts and Astra specialties. Prefer Sol or Terra medium for routine Codex work to conserve weekly allowance.
+
+For unpinned work at a family cap, step down within the provider only if quality holds. At a provider-wide five-hour or weekly cap, choose another eligible pool if allowed. Recheck all constraints. For pins, report the limiting window and reset if known and ask before switching. Always ask before paid overages.
+
+## Brief and credit each contributor
+
+Give the goal, owned files, other workers’ files, non-goals and an executable check. Skip motivational instructions. Anchor Claude 5.6 UI work to a design system or visual reference. Give Opus tight boundaries and require every finding in exhaustive written audits. Narrow searches only for non-coding document research. Ask Sonnet to inventory components and helpers first.
+
+Workers keep a `## Models` section in the PR body current through handoffs and revisions. List actual model ID and effort by role, for example `Implementation — gemini-4-neon (high)`. Reviewers state their own model and effort in the review. Before merge, /lead reconciles implementation, revisions and independent review. Omit accounts, thread links and quota details.
