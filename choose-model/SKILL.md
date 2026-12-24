@@ -1,6 +1,6 @@
 ---
 name: choose-model
-description: Choose a model, effort and brief for an authorized worker or independent reviewer. Use before launching a peer or child and when recording PR contributions.
+description: Choose a model, effort and brief for an authorized lead, worker or independent reviewer. Use before launching a peer or child and when recording PR contributions.
 ---
 
 ## Decide whether to launch
@@ -26,9 +26,11 @@ Weigh ambiguity, strength of verification and the impact of a missed error over 
 | Extraction or bounded edits with exact checks | `claude-haiku-5-5` medium (avoid low for multi-step prompts), `gemini-helium`, `gpt-5.6-luna` or `gpt-6.2-sol` low |
 | Scoped feature with reproducible tests or parallel implementation | `claude-sonnet-5-6`, Helium or Sol at medium |
 | Ambiguous backend, systems, refactoring or performance | `claude-opus-5-6` medium or high (xhigh for the hardest optimization), Neon high or xhigh, or `gpt-6.3-astra` medium or high |
-| Product, architecture, idea or lead planning | Neon or Opus at high |
+| Routine lead work such as triage, dispatch, monitoring and merge sequencing | Orchestrator Neon (`gemini-pro-orchestrator-neon`) |
+| Complex coordination across repos with interdependent releases | Orchestrator Carbon (`gemini-pro-orchestrator`) |
+| Product, architecture, idea exploration or difficult planning decisions | Standard Neon (`gemini-4-neon`) or Opus at high |
 | New UI, UX and copy, screenshot bugs, scientific computing or dense documents | Astra medium or high. Use `gpt-6.1-terra` medium for browser and DOM checks with `preview_*` |
-| Safety or security invariants, shared gates, SQL role boundaries or long async checks | Opus or `gemini-4-carbon` high, or Astra high or persistent |
+| Safety or security invariants, shared gates, SQL role boundaries or long async checks | Opus or `gemini-4-carbon` high, or Astra high. Use persistent only with explicit approval |
 | Integration with established JWT libraries, formal proofs or ML training within scope | Astra, Carbon or Neon high |
 | Independent review for critical bugs, security or published packages | Opus or Sonnet low or medium |
 | Routine review with few false positives | Terra medium or high. Reserve Astra review for visual or scientific logic |
@@ -39,7 +41,7 @@ For `t3_thread_launch`, pass `modelSelection: { instanceId, model, options }`. F
 
 - `codex` uses `{ "reasoningEffort": "medium" }`.
 - `claudeAgent` uses `{ "effort": "medium" }`.
-- `antigravity` uses `{ "thought_level": "medium" }`, or `{}` for Orchestrator presets.
+- `antigravity` uses `{ "thought_level": "medium" }`, for standard Gemini models. Both Orchestrator presets take `{}` because T3 exposes no effort control for them.
 
 Replace medium with the chosen value. Disclose any inheritance-only native subagent constraint. Never launch with incompatible settings.
 
