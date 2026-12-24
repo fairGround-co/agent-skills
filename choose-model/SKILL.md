@@ -40,6 +40,7 @@ Weigh ambiguity, strength of verification and the impact of a missed error over 
 | Integration with established JWT libraries, formal proofs or ML training within scope | Astra, Carbon or Neon high |
 | Independent review for critical bugs, security or published packages | Opus or Sonnet low or medium |
 | Routine review with few false positives | Terra medium or high. Reserve Astra review for visual or scientific logic |
+| Current-docs or SDK research (web-enabled worker) | `gemini-helium` medium for single-library or few-page scours; `gemini-4-neon` high for multi-doc or migration synthesis |
 
 ## Set options explicitly
 

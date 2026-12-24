@@ -5,6 +5,7 @@ Shared skills for AI coding agents across **Claude Code**, **OpenAI Codex**, and
 ## Skills
 
 - [`choose-model/`](choose-model/SKILL.md) — Choose model and effort for an authorized launch, tailor the brief and record who did the work.
+- [`docs-research/`](docs-research/SKILL.md) — Verify current APIs, CLI flags, config keys, and SDK migrations against version-pinned local files and official docs.
 - [`idea/`](idea/SKILL.md) — Explore a new feature or design question without building it, ending in a schedulable GitHub issue.
 - [`lead/`](lead/SKILL.md) — Coordinate a repository's open issues, independent worker worktrees, cross-model reviews, and merge sequencing.
 
