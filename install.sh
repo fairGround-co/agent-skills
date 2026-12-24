@@ -2,6 +2,12 @@
 set -euo pipefail
 shopt -s nullglob dotglob
 
+case $(uname -s) in
+    MINGW*|MSYS*|CYGWIN*)
+        echo 'Use install.ps1 on Windows to create live directory junctions.' >&2
+        exit 1 ;;
+esac
+
 force=false
 if [[ $# == 1 && $1 == --force ]]; then
     force=true
@@ -11,6 +17,8 @@ elif [[ $# != 0 ]]; then
 fi
 
 [[ ${HOME:-} == /* && -d $HOME && $HOME != / ]] || { echo 'Invalid HOME' >&2; exit 1; }
+HOME=$(cd -P -- "$HOME" && pwd -P)
+[[ $HOME != / ]] || { echo 'Invalid HOME' >&2; exit 1; }
 root=$(cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 profiles=(.claude .codex .gemini/config)
 if [[ -d $HOME/.claude-clean ]]; then profiles+=(.claude-clean); fi
@@ -41,7 +49,7 @@ for profile in "${profiles[@]}"; do
         backup=
         if [[ -L $dest || -e $dest ]]; then
             if [[ -L $dest && $dest -ef $source ]]; then continue; fi
-            if [[ $source == "$dest" || $source == "$dest/"* ]]; then
+            if [[ $source -ef $dest || $source == "$dest/"* ]]; then
                 echo "Skipping checkout at $dest" >&2
                 continue
             fi

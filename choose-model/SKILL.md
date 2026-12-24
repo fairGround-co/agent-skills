@@ -13,17 +13,17 @@ Keep /lead workers in independent threads with their own worktrees. Before runni
 
 Respect the launcher's mode limits and the user's provider, model and effort pins. For a Gemini “Nano” request, say “Nano means Gemini Neon (`gemini-4-neon`) here.” Leave unrelated products named Nano alone.
 
-Check `orchestrator_capabilities` for enabled instances, exact IDs and supported option values. Use `search` for omitted entries such as `gpt-6-luna`. If a pin is unavailable or conflicts with a constraint, stop and ask. Never substitute silently.
+Check `orchestrator_capabilities` for enabled instances, exact IDs and supported option values. Use `search` for omitted entries. If a pin is unavailable or conflicts with a constraint, stop and ask. Never substitute silently.
 
 For independent review, exclude the actual model IDs and families of **every** substantive author and reviser. Opus through Antigravity is still Claude. Check again after handoffs. If you cannot establish independence, flag the gap and ask.
 
 ## Match the hardest judgment
 
-Weigh ambiguity, strength of verification and the impact of a missed error over file count. Use these starting points among eligible models. See the [dated report](../docs/reports/2026-12-23-model-and-effort-selection.md) for background.
+Weigh ambiguity, strength of verification and the impact of a missed error over file count. Use these starting points among eligible models. See the [dated report](https://github.com/fairGround-co/agent-skills/blob/main/docs/reports/2026-12-23-model-and-effort-selection.md) for background.
 
 | Work | Model and effort |
 | --- | --- |
-| Extraction or bounded edits with exact checks | `claude-haiku-5-5` medium (avoid low for multi-step prompts), `gemini-helium`, `gpt-6-luna`, `gpt-5.6-luna` or `gpt-6.2-sol` low |
+| Extraction or bounded edits with exact checks | `claude-haiku-5-5` medium (avoid low for multi-step prompts), `gemini-helium`, `gpt-5.6-luna` or `gpt-6.2-sol` low |
 | Scoped feature with reproducible tests or parallel implementation | `claude-sonnet-5-6`, Helium or Sol at medium |
 | Ambiguous backend, systems, refactoring or performance | `claude-opus-5-6` medium or high (xhigh for the hardest optimization), Neon high or xhigh, or `gpt-6.3-astra` medium or high |
 | Product, architecture, idea or lead planning | Neon or Opus at high |
@@ -35,7 +35,7 @@ Weigh ambiguity, strength of verification and the impact of a missed error over 
 
 ## Set options explicitly
 
-Return `{ providerInstanceId, model, options }` for `t3_thread_launch` or the `delegate_task` target. Always specify options. Same-provider children can inherit parent settings and Sol and Terra can default to low.
+For `t3_thread_launch`, pass `modelSelection: { instanceId, model, options }`. For `delegate_task`, pass `target: { providerInstanceId, model, options }`. Both IDs identify the chosen provider instance. Always specify options. Same-provider children can inherit parent settings and Sol and Terra can default to low.
 
 - `codex` uses `{ "reasoningEffort": "medium" }`.
 - `claudeAgent` uses `{ "effort": "medium" }`.
@@ -43,7 +43,7 @@ Return `{ providerInstanceId, model, options }` for `t3_thread_launch` or the `d
 
 Replace medium with the chosen value. Disclose any inheritance-only native subagent constraint. Never launch with incompatible settings.
 
-Never run Sonnet 5.6 at xhigh, max or any setting above high. Opus 5.6 max requires explicit approval after high or xhigh fails. Keep `fastMode`, Fast (`serviceTier: "priority"`), Ultrafast and `claude-fable-5-2` opt-in.
+Never run Sonnet 5.6 at xhigh, max or any setting above high. For Opus 5.6, any effort above xhigh requires explicit approval after high or xhigh fails. Keep `ultracode`, Codex max, ultra and persistent, `fastMode`, Fast (`serviceTier: "priority"`), Ultrafast and `claude-fable-5-2` opt-in.
 
 Fix missing inputs and environment errors first. For a reasoning failure with a reproducible check, raise effort one permitted step before changing tiers. Stop retries without new evidence.
 

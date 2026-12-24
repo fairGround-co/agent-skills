@@ -57,4 +57,24 @@ done
 [[ $(cat "$repo/alpha/SKILL.md") == one ]]
 grep -qx local "$HOME"/.agent-skills-backup.*/alpha/SKILL.md
 grep -qx private "$HOME"/.agent-skills-backup.*/beta/.notes
+# A physical checkout reached through a home alias must never replace itself.
+mkdir -p "$sandbox/real/.claude/skills"
+ln -s "$sandbox/real" "$sandbox/alias"
+export HOME="$sandbox/alias"
+repo="$HOME/.claude/skills"
+cp "$sandbox/test repo/install.sh" "$repo/"
+cp -R "$sandbox/test repo/alpha" "$repo/"
+run_install
+run_install --force
+[[ ! -L $repo/alpha && $(cat "$repo/alpha/SKILL.md") == one ]]
+check_link "$HOME/.codex/skills/alpha" "$repo/alpha"
+
+# Force a link failure after an identical copy has moved to backup.
+export HOME="$sandbox/rollback"
+mkdir -p "$HOME/.claude/skills" "$sandbox/bin"
+cp -R "$repo/alpha" "$HOME/.claude/skills/"
+printf '#!/bin/sh\nexit 1\n' > "$sandbox/bin/ln"
+chmod +x "$sandbox/bin/ln"
+if PATH="$sandbox/bin:$PATH" run_install; then exit 1; fi
+[[ ! -L $HOME/.claude/skills/alpha && $(cat "$HOME/.claude/skills/alpha/SKILL.md") == one ]]
 echo 'Symlink tests passed'

@@ -22,3 +22,11 @@ jobs:
         with:
           persist-credentials: false
       - run: pwsh -NoProfile -File ./tests/install.ps1
+      - name: Git Bash directs Windows users to PowerShell
+        shell: bash
+        run: |
+          export HOME="$RUNNER_TEMP/git-bash-home"
+          mkdir -p "$HOME"
+          if output=$(bash install.sh 2>&1); then exit 1; fi
+          grep -q 'install.ps1' <<< "$output"
+          test ! -e "$HOME/.claude"

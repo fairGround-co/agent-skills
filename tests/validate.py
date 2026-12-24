@@ -7,7 +7,11 @@ from pathlib import Path
 import yaml
 
 
-closing = re.compile(r"\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?)\s*:?\s*#\d+", re.I)
+closing = re.compile(
+    r"\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?)\s*:?\s*"
+    r"(?:#|[\w.-]+/[\w.-]+#|https://github\.com/[\w.-]+/[\w.-]+/issues/)\d+",
+    re.I,
+)
 tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
 skills = 0
 for name in tracked:
