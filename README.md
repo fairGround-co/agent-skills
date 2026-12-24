@@ -8,6 +8,7 @@ Shared skills for AI coding agents across **Claude Code**, **OpenAI Codex**, and
 - [`docs-research/`](docs-research/SKILL.md) — Verify current APIs, CLI flags, config keys, and SDK migrations against version-pinned local files and official docs.
 - [`idea/`](idea/SKILL.md) — Explore a new feature or design question without building it, ending in a schedulable GitHub issue.
 - [`lead/`](lead/SKILL.md) — Coordinate a repository's open issues, independent worker worktrees, cross-model reviews, and merge sequencing.
+- [`map-kit/`](map-kit/SKILL.md) — Route mapping work to the right package or app API and apply rendering, projection, and data publication rules.
 
 Model recommendations live only in [`choose-model/SKILL.md`](choose-model/SKILL.md), and other skills refer there; when a recommended model disappears, its supported effort changes, or a release warrants a different default, review the affected routing rows against the live catalog and run a representative task before replacing it.
 
