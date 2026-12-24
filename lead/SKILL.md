@@ -21,6 +21,25 @@ Changes to agent instruction files and skills wait for Kyle's read.
 
 If Kyle starts exploring a new idea here, say so, and offer to start an idea thread for it on a model suited to planning, passing along what he has said so far. Keep this thread for coordination.
 
+## Thread names and archiving
+
+This applies where T3 Code's thread tools are present; otherwise skip it. `<repo>` is the short repo name.
+
+| Thread | Title |
+| --- | --- |
+| Lead | `Lead (<repo>)` or `Lead: <focus> (<repo>)` |
+| Idea, waiting for a topic | `Idea (<repo>)` |
+| Idea on a topic | `Idea: <short topic> (<repo>)` |
+| Issue worker | `#<N> <short title> (<repo>)` |
+| Dedicated review | `Review: PR #<M> <short title> (<repo>)` |
+| Task with no pull request | `Task: <short topic> (<repo>)` or `Task: #<N> <short topic> (<repo>)` |
+
+Keep the part before `(<repo>)` to about 35-50 characters, with no trailing punctuation, model names, dates or status tags.
+
+Rename your own thread with `t3_thread_update` unless its title already starts with `Lead`. When you start a thread with `t3_thread_launch`, pass its `title` and leave `generateTitle` off, so auto-titling does not replace it.
+
+Archive worker threads once their work is merged or complete, task threads once you have read the result, and your own thread when you hand off to a new lead. Leave archiving idea threads to Kyle.
+
 ## Briefing workers
 
 Each brief names the issue, the files the worker owns, the files other workers own, the order you will merge in, and how to run the tests locally.
@@ -29,7 +48,7 @@ A worker stays in its turn until checks finish on its final head, then marks the
 
 Ask for a completion notice when you start a worker, so you hear when one stops, including one that stops before opening a pull request.
 
-A task with no pull request, such as a verification or machine setup, starts in the repo's own project, not a scratch folder, and reports in an issue comment. Archive its thread once you have read the result.
+A task with no pull request, such as a verification or machine setup, starts in the repo's own project, not a scratch folder, and reports in an issue comment.
 
 ## Review
 
