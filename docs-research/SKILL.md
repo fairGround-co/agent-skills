@@ -18,9 +18,9 @@ Only fetch live web docs for details missing from local truth, when planning an 
 ## Inline vs. delegated web scour
 
 - **Single-flag or single-page lookup:** read it inline.
-- **Multi-page docs, changelogs, or migration guides:** delegate the scour so raw fetched pages stay out of the coding thread's context (when delegation is available and authorized; see [choose-model](../choose-model/SKILL.md)).
-  - Use `gemini-helium` at `medium` for fast single-library or few-page doc scours.
-  - Use `gemini-4-neon` at `high` for multi-doc, cross-library, or migration synthesis.
+- **Multi-page docs, changelogs, or migration guides:** delegate the scour so raw fetched pages stay out of the coding thread's context (when delegation is available and authorized; see [choose-model](../choose-model/SKILL.md) for current model and effort picks).
+  - Use a fast, large-context worker for single-library or few-page doc scours.
+  - Use a stronger synthesis worker for multi-doc, cross-library, or migration guides.
 - Use a worker with web search and fetch access. Do not delegate web research to offline read-only subagent sandboxes.
 - In standalone or offline harnesses without delegation or live web access, fall back directly to local inspection and whatever fetch tools you have.
 
