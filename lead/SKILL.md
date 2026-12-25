@@ -23,6 +23,23 @@ Changes to agent instruction files and skills wait for Kyle's read.
 
 If Kyle starts exploring a new idea here, say so, and offer to start an idea thread for it on a model suited to planning, passing along what he has said so far. Keep this thread for coordination.
 
+## Linked machines
+
+This applies where T3 Code's thread tools are present and `t3_environment_links` lists another machine; otherwise skip it.
+
+Before launching a lead or worker:
+
+- Match the project by repository, not by ID or path. Call `t3_project_list` on each host, through every page, and compare the GitHub repository identity. T3 Code Load Balancing shares a project only when both hosts have it registered against the same repository. Pass the target host's `environmentId` and its own `projectId`.
+- Call `t3_environment_read` on both hosts and compare load and pressure.
+
+Prefer the always-on host for leads and workers while it is healthy, matching Kyle's Load Balancing settings (laptop `Less often`, always-on host `Prefer`). A lead there keeps coordinating, watching pull requests and receiving notices when the laptop leaves Wi-Fi. If you are the lead on the laptop, tell Kyle and offer to move with `t3_thread_handoff`. If you can't tell which host is always on, ask.
+
+- **Project missing on the preferred host:** never launch against an unregistered path or a different repository. Use another healthy host that has it, and tell Kyle the registration is missing.
+- **Preferred host unreachable or heavily loaded:** use another healthy host that has the project, and tell Kyle if that means work stops when the laptop leaves.
+- **No healthy host has the project:** stagger or wait if hosts are under pressure; otherwise tell Kyle what is missing.
+
+Name files in briefs by repo-relative path, so one brief works on any OS. Start independent worktrees from `origin/main`, or the repo's default branch, with `startFromOrigin: true`. Before handing dependent work to another machine, push its commits and start from that remote branch.
+
 ## Thread names and archiving
 
 This applies where T3 Code's thread tools are present; otherwise skip it. `<repo>` is the short repo name.
