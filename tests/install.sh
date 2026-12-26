@@ -4,13 +4,22 @@ sandbox=$(mktemp -d)
 trap 'rm -rf -- "$sandbox"' EXIT
 export HOME="$sandbox/test home"
 repo="$sandbox/test repo"
-mkdir -p "$HOME" "$repo"/{alpha,beta,ignored}
+mkdir -p "$HOME" "$repo"/{alpha,beta,ignored,templates/nested}
 cp "$(dirname "$0")/../install.sh" "$repo"
 echo one > "$repo/alpha/SKILL.md"
 echo two > "$repo/beta/SKILL.md"
+echo template > "$repo/templates/nested/SKILL.md"
 
 run_install() { bash "$repo/install.sh" "$@"; }
 check_link() { [[ -L $1 && $1 -ef $2 ]]; }
+check_no_templates() {
+    local profile name
+    for profile in .claude .codex .gemini/config .claude-clean; do
+        for name in templates nested; do
+            [[ ! -e $HOME/$profile/skills/$name && ! -L $HOME/$profile/skills/$name ]]
+        done
+    done
+}
 
 run_install
 [[ ! -e $HOME/.claude-clean ]]
@@ -21,6 +30,9 @@ for profile in .claude .codex .gemini/config; do
     [[ ! -e $HOME/$profile/skills/ignored ]]
 done
 [[ -z $(run_install) ]]
+check_no_templates
+run_install --force
+check_no_templates
 
 # Start with old copies in a second profile, including a hidden extra file.
 export HOME="$sandbox/migration"
@@ -47,8 +59,10 @@ check_link "$clean/beta" "$repo/beta"
 [[ ! -L $codex/beta && $(cat "$codex/beta/.notes") == private ]]
 check_link "$claude/alpha" "$outside"
 [[ -L $claude/beta && ! -e $claude/beta ]]
+check_no_templates
 
 run_install --force
+check_no_templates
 for skill in alpha beta; do
     check_link "$codex/$skill" "$repo/$skill"
     check_link "$claude/$skill" "$repo/$skill"

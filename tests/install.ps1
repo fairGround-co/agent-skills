@@ -14,14 +14,23 @@ function Assert-Junction($Path, $Target) {
     Assert-Condition ($item.LinkType -eq 'Junction' -and $item.Target -eq $Target) "Wrong junction at $Path"
 }
 
+function Assert-NoTemplates {
+    foreach ($profilePath in '.claude', '.codex', '.gemini\config', '.claude-clean') {
+        foreach ($name in 'templates', 'nested') {
+            Assert-Condition (!(Test-Path "$env:USERPROFILE\$profilePath\skills\$name")) "Linked template $name"
+        }
+    }
+}
+
 try {
     $env:HOME = $env:USERPROFILE = Join-Path $sandbox 'test home'
-    foreach ($path in $env:USERPROFILE, "$repo\alpha", "$repo\beta", "$repo\ignored") {
+    foreach ($path in $env:USERPROFILE, "$repo\alpha", "$repo\beta", "$repo\ignored", "$repo\templates\nested") {
         [void][IO.Directory]::CreateDirectory($path)
     }
     Copy-Item -LiteralPath "$PSScriptRoot\..\install.ps1" -Destination $repo
     Set-Content -LiteralPath "$repo\alpha\SKILL.md" 'one'
     Set-Content -LiteralPath "$repo\beta\SKILL.md" 'two'
+    Set-Content -LiteralPath "$repo\templates\nested\SKILL.md" 'template'
     & "$repo\install.ps1"
     Assert-Condition (!(Test-Path "$env:USERPROFILE\.claude-clean")) 'Created optional profile'
     foreach ($profilePath in '.claude', '.codex', '.gemini\config') {
@@ -32,6 +41,9 @@ try {
         Assert-Condition (!(Test-Path "$skills\ignored")) 'Linked a non-skill'
     }
     Assert-Condition (!(& "$repo\install.ps1")) 'Unexpected changes on rerun'
+    Assert-NoTemplates
+    & "$repo\install.ps1" -Force
+    Assert-NoTemplates
 
     $env:HOME = $env:USERPROFILE = Join-Path $sandbox 'migration'
     $clean = "$env:USERPROFILE\.claude-clean\skills"
@@ -61,8 +73,10 @@ try {
     Assert-Condition ((Get-Content "$codex\beta\.notes" -Force) -eq 'private') 'Lost hidden file'
     Assert-Junction "$claude\alpha" $outside
     Assert-Junction "$claude\beta" "$sandbox\absent"
+    Assert-NoTemplates
 
     & "$repo\install.ps1" -Force
+    Assert-NoTemplates
     foreach ($name in 'alpha', 'beta') {
         Assert-Junction "$codex\$name" "$repo\$name"
         Assert-Junction "$claude\$name" "$repo\$name"
