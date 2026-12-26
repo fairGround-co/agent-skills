@@ -24,7 +24,9 @@ for name in tracked:
     if match := closing.search(text):
         line = text.count("\n", 0, match.start()) + 1
         raise SystemExit(f"{name}:{line}: use a non-closing issue reference")
-    if len(path.parts) != 2 or path.name != "SKILL.md":
+    installable = len(path.parts) == 2
+    template = len(path.parts) == 3 and path.parts[0] == "templates"
+    if path.name != "SKILL.md" or not (installable or template):
         continue
     skills += 1
     match = re.match(r"\A---\n(.*?)\n---(?:\n|$)", text, re.S)

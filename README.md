@@ -12,6 +12,12 @@ Shared skills for AI coding agents across **Claude Code**, **OpenAI Codex**, and
 
 Model recommendations live only in [`choose-model/SKILL.md`](choose-model/SKILL.md), and other skills refer there; when a recommended model disappears, its supported effort changes, or a release warrants a different default, review the affected routing rows against the live catalog and run a representative task before replacing it.
 
+## Reference templates (repo-local only)
+
+Templates are starting points to copy into a single repository. They are intentionally excluded from global installation.
+
+- [`templates/bar-tender/`](templates/bar-tender/README.md) — A host agent for a private agent lounge with a public static gallery.
+
 ## Reference reports
 
 Point-in-time benchmark, pricing, and harness research lives under [`docs/reports/`](docs/reports/) so runtime `SKILL.md` files stay compact while workers and future skill updates can inspect the underlying evidence:
